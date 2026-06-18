@@ -1,0 +1,26 @@
+button{
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  color: rgb(78, 12, 232);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+
+.add-btn{
+  background-color: blue;
+}
+
+.add-btn:hover{
+  background-color: darkblue;
+}
+
+
+.submit-btn{
+  background-color: green;
+}
+
+.submit-btn:hover{
+  background-color: darkgreen;
+}
