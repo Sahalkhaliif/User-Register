@@ -8,9 +8,8 @@ export default function UserForm({ setSubmittedData }) {
     fee: ""
   });
 
-  const [children, setChildren] = useState([
-    { name: "", dob: "" }
-  ]);
+  const [children, setChildren] = useState([]);
+  const [childCount, setChildCount] = useState("");
 
   function handleUserChange(e) {
     setUser({
@@ -21,23 +20,26 @@ export default function UserForm({ setSubmittedData }) {
 
   function handleChildChange(index, e) {
     const copy = [...children];
-    copy[index][e.target.name] = e.target.value;
+    copy[index] = {
+      ...copy[index],
+      [e.target.name]: e.target.value
+    };
     setChildren(copy);
   }
 
-  function addChild() {
-    setChildren([
-      ...children,
-      {
-        name: "",
-        dob: ""
-      }
-    ]);
+  function handleChildCountChange(e) {
+    const count = parseInt(e.target.value) || 0;
+    setChildCount(e.target.value); 
+
+    const newChildren = Array.from({ length: count }, (_, index) => {
+      return children[index] || { name: "", dob: "" };
+    });
+
+    setChildren(newChildren);
   }
 
   function handleSubmit(e) {
     e.preventDefault();
-
     setSubmittedData({
       user,
       children
@@ -54,16 +56,14 @@ export default function UserForm({ setSubmittedData }) {
         placeholder="Name"
         onChange={handleUserChange}
       />
-
-      <br />
+      <br /><br />
 
       <input
         type="date"
         name="dob"
         onChange={handleUserChange}
       />
-
-      <br />
+      <br /><br />
 
       <input
         type="text"
@@ -71,8 +71,7 @@ export default function UserForm({ setSubmittedData }) {
         placeholder="Address"
         onChange={handleUserChange}
       />
-
-      <br />
+      <br /><br />
 
       <input
         type="number"
@@ -83,37 +82,46 @@ export default function UserForm({ setSubmittedData }) {
 
       <h2>Children</h2>
 
-      {children.map((child, index) => (
-        <div key={index}>
-          <h3>Child {index + 1}</h3>
+      <label style={{ display: "block", marginBottom: "10px" }}>
+        Number of Children: 
+        <input
+          type="number"
+          min="0"
+          placeholder="Enter number (e.g., 3)"
+          value={childCount}
+          onChange={handleChildCountChange}
+          style={{ marginLeft: "10px", width: "100px", padding: "5px" }}
+        />
+      </label>
 
-          <input
-            type="text"
-            name="name"
-            placeholder="Name"
-            onChange={(e) =>
-              handleChildChange(index, e)
-            }
-          />
+      {children.length === 0 ? (
+        <p>No Child</p>
+      ) : (
+        children.map((child, index) => (
+          <div key={index} style={{ borderLeft: "2px solid #007bff", paddingLeft: "10px", marginBottom: "15px" }}>
+            <h3>Child {index + 1}</h3>
 
-          <input
-            type="date"
-            name="dob"
-            onChange={(e) =>
-              handleChildChange(index, e)
-            }
-          />
-        </div>
-      ))}
+            <input
+              type="text"
+              name="name"
+              placeholder="Name"
+              value={child.name}
+              onChange={(e) => handleChildChange(index, e)}
+            />
+            <br /><br />
 
-      <button type="button" onClick={addChild}>
-        Add Child
-      </button>
+            <input
+              type="date"
+              name="dob"
+              value={child.dob}
+              onChange={(e) => handleChildChange(index, e)}
+            />
+            <br /><br />
+          </div>
+        ))
+      )}
 
-      <br />
-      <br />
-
-      <button type="submit">
+      <button type="submit" style={{ padding: "10px 20px", cursor: "pointer" }}>
         Submit
       </button>
     </form>

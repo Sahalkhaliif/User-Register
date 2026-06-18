@@ -1,58 +1,24 @@
-import InfoRow from "./InfoRow";
-
-export default function DisplayInfo({
-  submittedData,
-  handleBack
-}) {
+export default function DisplayInfo({ data }) {
   return (
-    <>
-      <button onClick={handleBack}>
-        Back
-      </button>
+    <div>
+      <h2>User Info</h2>
+      <p><strong>Name:</strong> {data.user.name}</p>
+      <p><strong>DOB:</strong> {data.user.dob}</p>
+      <p><strong>Address:</strong> {data.user.address}</p>
+      <p><strong>Fee:</strong> {data.user.fee}</p>
 
-      <h1>User Info</h1>
-
-      <div className="card">
-        <InfoRow
-          label="Name"
-          value={submittedData.user.name}
-        />
-
-        <InfoRow
-          label="DOB"
-          value={submittedData.user.dob}
-        />
-
-        <InfoRow
-          label="Address"
-          value={submittedData.user.address}
-        />
-
-        <InfoRow
-          label="Fee"
-          value={submittedData.user.fee}
-        />
-      </div>
-
-      <h1>Children Info</h1>
-
-      {submittedData.children.map(
-        (child, index) => (
-          <div className="card" key={index}>
+      <h2>Children Info</h2>
+      {data.children.length === 0 ? (
+        <p>No Child</p>
+      ) : (
+        data.children.map((child, index) => (
+          <div key={index} style={{ borderLeft: "2px solid #ccc", paddingLeft: "10px", marginTop: "10px" }}>
             <h3>Child {index + 1}</h3>
-
-            <InfoRow
-              label="Name"
-              value={child.name}
-            />
-
-            <InfoRow
-              label="DOB"
-              value={child.dob}
-            />
+            <p><strong>Name:</strong> {child.name}</p>
+            <p><strong>DOB:</strong> {child.dob}</p>
           </div>
-        )
+        ))
       )}
-    </>
+    </div>
   );
 }
